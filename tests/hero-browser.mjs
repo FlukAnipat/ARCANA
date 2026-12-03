@@ -25,6 +25,8 @@ page.on("response", (response) => {
 try {
   await page.goto(url, { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator(".site-header .brand-icon").evaluate((icon) => icon.tagName.toLowerCase()), "svg");
+  assert.equal(await page.locator(".tile-top > svg").count(), 4, "Every category tile should have a vector arrow");
+  assert.doesNotMatch(await page.locator(".category-grid").textContent(), /↗/u);
   const center = page.locator('.hero-card[data-position="center"]');
   const first = await center.getAttribute("aria-label");
   console.log("Initial card:", first);

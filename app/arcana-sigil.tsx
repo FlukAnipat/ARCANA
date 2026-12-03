@@ -10,3 +10,44 @@ export function ArcanaSigil({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+export function ArrowIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg className={`ui-icon ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M5 19 19 5M8 5h11v11" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function BackIcon() {
+  return <svg className="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <path d="M20 12H4m0 0 6-6m-6 6 6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>;
+}
+
+export function DownIcon() {
+  return <svg className="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <path d="M12 4v16m0 0 6-6m-6 6-6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>;
+}
+
+export function TurnIcon() {
+  return <svg className="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <path d="M20 9a8 8 0 1 0 1 6M20 4v5h-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>;
+}
+
+export function CloseIcon() {
+  return <svg className="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <path d="m5 5 14 14M19 5 5 19" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+  </svg>;
+}
+
+export function SparkleIcon({ className = "", outline = false }: { className?: string; outline?: boolean }) {
+  return (
+    <svg className={`ui-icon ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M12 2 14.4 9.6 22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"
+        fill={outline ? "none" : "currentColor"} stroke="currentColor" strokeWidth={outline ? 1.3 : 0.6} strokeLinejoin="round" />
+    </svg>
+  );
+}

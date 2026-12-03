@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { TarotArtwork } from "./tarot-artwork";
-import { ArcanaSigil } from "./arcana-sigil";
+import { ArcanaSigil, ArrowIcon, BackIcon, CloseIcon, DownIcon, SparkleIcon, TurnIcon } from "./arcana-sigil";
 import { useHeroCards } from "@/lib/use-hero-cards";
 import {
   findLockedReading, readReadingHistory, readingStorageKey, saveFirstReading, type ReadingHistory,
@@ -26,7 +26,7 @@ const questionExamples: Record<Category, string> = {
 };
 
 function Star({ className = "" }: { className?: string }) {
-  return <span className={`star-mark ${className}`} aria-hidden="true">✧</span>;
+  return <SparkleIcon className={`star-mark ${className}`} outline />;
 }
 
 function CompositeArtwork({ cards }: { cards: TarotCard[] }) {
@@ -45,9 +45,9 @@ function ArcaneCircle({ small = false }: { small?: boolean }) {
       <div className="arcane-outer" />
       <div className="arcane-inner" />
       <div className="arcane-diamonds" />
-      <div className="arcane-sun">✦</div>
-      <span className="orb orb-top">✧</span><span className="orb orb-right">✧</span>
-      <span className="orb orb-bottom">✧</span><span className="orb orb-left">✧</span>
+      <div className="arcane-sun"><SparkleIcon /></div>
+      <span className="orb orb-top"><Star /></span><span className="orb orb-right"><Star /></span>
+      <span className="orb orb-bottom"><Star /></span><span className="orb orb-left"><Star /></span>
     </div>
   );
 }
@@ -354,7 +354,7 @@ export default function Home() {
           <button onClick={() => setStep("categories") } disabled={!profile}>เลือกคำทำนาย</button>
           <Link href="/privacy">ความเป็นส่วนตัว</Link>
         </nav>
-        <button className="header-action" onClick={start}>เปิดไพ่ <span aria-hidden="true">↗</span></button>
+        <button className="header-action" onClick={start}>เปิดไพ่ <ArrowIcon /></button>
       </header>
 
       {step === "home" ? (
@@ -362,13 +362,13 @@ export default function Home() {
           <section className="hero" id="top">
             <div className="hero-grain" aria-hidden="true" />
             <div className="hero-content">
-              <div className="eyebrow"><span className="eyebrow-line" /> A MOMENT WITH THE UNIVERSE <span className="eyebrow-star">✦</span></div>
+              <div className="eyebrow"><span className="eyebrow-line" /> A MOMENT WITH THE UNIVERSE <SparkleIcon className="eyebrow-star" /></div>
               <p className="hero-kicker">สักครู่หนึ่งสำหรับสิ่งที่อยู่ในใจ</p>
               <h1>บางคำตอบ<br />อาจรออยู่<br /><em>ในไพ่ใบหนึ่ง</em></h1>
               <p className="hero-description">หยุดพักจากวันอันวุ่นวาย เลือกไพ่ที่สะดุดใจ แล้วมองเรื่องราวของตัวเองจากอีกมุมหนึ่ง</p>
               <div className="hero-actions">
-                <button className="primary-button" onClick={start}>เริ่มเปิดไพ่ <span aria-hidden="true">↗</span></button>
-                <a className="text-link" href="#discover">สำรวจคำทำนาย <span aria-hidden="true">↓</span></a>
+                <button className="primary-button" onClick={start}>เริ่มเปิดไพ่ <ArrowIcon /></button>
+                <a className="text-link" href="#discover">สำรวจคำทำนาย <DownIcon /></a>
               </div>
             </div>
             <div className={`hero-stage ${switchingCards ? "is-switching" : ""}`}>
@@ -389,14 +389,14 @@ export default function Home() {
                   aria-label="แสดงไพ่ดวงจันทร์" aria-pressed={frontCard === 0}
                   onClick={() => showCard(0)}><CelestialArtifact /></button>
                 <div className="magic-dust" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div>
-                <span className="visual-spark spark-one" aria-hidden="true">✧</span><span className="visual-spark spark-two" aria-hidden="true">✦</span>
-                <span className="visual-spark spark-three" aria-hidden="true">✧</span>
+                <span className="visual-spark spark-one"><Star /></span><span className="visual-spark spark-two"><SparkleIcon /></span>
+                <span className="visual-spark spark-three"><Star /></span>
               </div>
             </div>
             <div className="hero-side-label" aria-hidden="true">SCROLL TO DISCOVER — 01 / 04</div>
           </section>
 
-          <div className="interlude"><span>✧</span><span>ทุกการเดินทาง เริ่มต้นจากคำถามหนึ่งข้อ</span><span>✧</span></div>
+          <div className="interlude"><Star /><span>ทุกการเดินทาง เริ่มต้นจากคำถามหนึ่งข้อ</span><Star /></div>
 
           <section className="discover-section" id="discover">
             <div className="section-topline"><span>01 / THE READINGS</span><Star /><span>เลือกเรื่องที่อยากรู้</span></div>
@@ -404,7 +404,7 @@ export default function Home() {
             <div className="category-grid">
               {categories.map((item) => (
                 <button key={item.id} className="category-tile" onClick={() => { if (profile) chooseCategory(item.id); else { setCategory(item.id); setStep("profile"); } }}>
-                  <span className="tile-top"><span>{item.number} / 04</span><span>↗</span></span>
+                  <span className="tile-top"><span>{item.number} / 04</span><ArrowIcon /></span>
                   <span className="tile-symbol"><CategorySigil category={item.id} /></span>
                   <span className="tile-copy"><span className="tile-en">{item.english}</span><strong>{item.name}</strong><span className="tile-desc">{item.description}</span></span>
                 </button>
@@ -414,14 +414,14 @@ export default function Home() {
 
           <section className="invitation">
             <div className="invitation-illustration"><ArcaneCircle small /></div>
-            <div className="invitation-copy"><p className="overline">A LITTLE RITUAL, JUST FOR YOU</p><h2>มาพักใจ<br /><em>แล้วเปิดไพ่กัน</em></h2><p>แค่ใส่วันเกิด เลือกเรื่องที่อยากรู้ แล้วหยิบไพ่สักใบ ไม่ต้องคาดหวังอะไร แค่ลองฟังอีกมุมหนึ่งของเรื่องราว</p><button className="outline-button" onClick={start}>ลองเปิดไพ่ <span>↗</span></button></div>
+            <div className="invitation-copy"><p className="overline">A LITTLE RITUAL, JUST FOR YOU</p><h2>มาพักใจ<br /><em>แล้วเปิดไพ่กัน</em></h2><p>แค่ใส่วันเกิด เลือกเรื่องที่อยากรู้ แล้วหยิบไพ่สักใบ ไม่ต้องคาดหวังอะไร แค่ลองฟังอีกมุมหนึ่งของเรื่องราว</p><button className="outline-button" onClick={start}>ลองเปิดไพ่ <ArrowIcon /></button></div>
           </section>
         </main>
       ) : (
         <main className="reading-main">
           <div className="reading-bg-circle" aria-hidden="true"><ArcaneCircle small /></div>
           <div className="reading-container">
-            <div className="flow-nav"><button onClick={() => { if (focusedCard !== null) { dismissFocus(); return; } if (resultTimer.current) clearTimeout(resultTimer.current); if (step === "result") setChosen([]); setStep(step === "profile" ? "home" : step === "categories" ? "profile" : "categories"); }}>← ย้อนกลับ</button><span>ARCANA / {step === "profile" ? "01" : step === "categories" ? "02" : step === "cards" ? "03" : "04"} — 04</span></div>
+            <div className="flow-nav"><button onClick={() => { if (focusedCard !== null) { dismissFocus(); return; } if (resultTimer.current) clearTimeout(resultTimer.current); if (step === "result") setChosen([]); setStep(step === "profile" ? "home" : step === "categories" ? "profile" : "categories"); }}><BackIcon /> ย้อนกลับ</button><span>ARCANA / {step === "profile" ? "01" : step === "categories" ? "02" : step === "cards" ? "03" : "04"} — 04</span></div>
 
             {step === "profile" && (
               <div className="flow-content">
@@ -438,8 +438,8 @@ export default function Home() {
                   </div>
                   <div className="calendar-switch" role="group" aria-label="ประเภทปีเกิด"><button type="button" className={birth.calendar === "BE" ? "active" : ""} onClick={() => setBirth({ ...birth, calendar: "BE", year: birth.year ? birth.year + (birth.calendar === "CE" ? 543 : 0) : 0 })}>พ.ศ.</button><button type="button" className={birth.calendar === "CE" ? "active" : ""} onClick={() => setBirth({ ...birth, calendar: "CE", year: birth.year ? birth.year - (birth.calendar === "BE" ? 543 : 0) : 0 })}>ค.ศ.</button></div>
                   {error && <p className="form-error" role="alert">{error}</p>}
-                  <button className="primary-button form-submit" type="submit">ไปต่อ <span>↗</span></button>
-                  <p className="form-privacy">✧ ข้อมูลเก็บไว้แค่ในเครื่องนี้ ลบเมื่อไรก็ได้</p>
+                  <button className="primary-button form-submit" type="submit">ไปต่อ <ArrowIcon /></button>
+                  <p className="form-privacy"><Star /> ข้อมูลเก็บไว้แค่ในเครื่องนี้ ลบเมื่อไรก็ได้</p>
                 </form>
               </div>
             )}
@@ -449,7 +449,7 @@ export default function Home() {
                 <p className="overline">02 / CHOOSE YOUR PATH</p>
                 <h1>{birth.nickname.trim() ? `${birth.nickname.trim()} อยากรู้` : "วันนี้อยากรู้"}<br /><em>เรื่องไหนกับไพ่</em></h1>
                 <p className="flow-intro">เลือกเรื่องที่กำลังวนอยู่ในหัวตอนนี้</p>
-                <div className="flow-category-grid">{categories.map((item) => <button key={item.id} className="flow-category" onClick={() => chooseCategory(item.id)}><span className="flow-category-symbol"><CategorySigil category={item.id} /></span><span><small>{item.english}</small><strong>{item.name}</strong><small>{item.description}</small></span><span className="flow-category-arrow">↗</span></button>)}</div>
+                <div className="flow-category-grid">{categories.map((item) => <button key={item.id} className="flow-category" onClick={() => chooseCategory(item.id)}><span className="flow-category-symbol"><CategorySigil category={item.id} /></span><span><small>{item.english}</small><strong>{item.name}</strong><small>{item.description}</small></span><ArrowIcon className="flow-category-arrow" /></button>)}</div>
                 <button className="delete-link" onClick={deleteProfile}>ลบข้อมูลของฉันจากเครื่องนี้</button>
               </div>
             )}
@@ -480,37 +480,37 @@ export default function Home() {
                         disabled={deckPhase !== "spread" || chosen.includes(index) || focusedCard !== null}
                         aria-label={`เลือกไพ่ใบที่ ${index + 1}`}>
                         <span className="pick-card-frame">
-                          <span className="pick-corner">✦</span>
+                          <span className="pick-corner"><SparkleIcon /></span>
                           <span className="pick-orbit"><ArcanaSigil className="pick-card-center" /></span>
-                          <span className="pick-corner">✦</span>
+                          <span className="pick-corner"><SparkleIcon /></span>
                         </span>
-                        <span className="pick-card-reveal" aria-hidden="true"><span>{deck[index]?.id === "judgement" ? <ArcanaSigil className="reveal-sigil" /> : deck[index]?.symbol}</span><small>{deck[index]?.english}</small></span>
+                        <span className="pick-card-reveal" aria-hidden="true">{deck[index] && <TarotArtwork card={deck[index]} />}</span>
                       </button>
                     );
                   })}
                 </div>
                 <p className="pick-deck-hint">ไพ่ทั้ง 12 ใบอยู่ตรงนี้ · เลือกใบที่สะดุดใจ</p>
-                {deckPhase !== "spread" && <div className="shuffle-status" role="status">{deckPhase === "shuffle" ? "ไพ่กำลังสับ..." : "กำลังแจกไพ่ทีละใบ..."} <button type="button" onClick={() => setDeckPhase("spread")}>ข้าม ↗</button></div>}
+                {deckPhase !== "spread" && <div className="shuffle-status" role="status">{deckPhase === "shuffle" ? "ไพ่กำลังสับ..." : "กำลังแจกไพ่ทีละใบ..."} <button type="button" onClick={() => setDeckPhase("spread")}>ข้าม <ArrowIcon /></button></div>}
                 {focusedCard !== null && deck[focusedCard] && typeof document !== "undefined" && createPortal(
                   <div className={`focus-overlay ${focusLeaving ? "is-leaving" : ""}`} role="dialog" aria-modal="true" aria-label={`ไพ่${deck[focusedCard].name}`}>
-                    <div className="focus-sparkles" aria-hidden="true">✦　✧　✦</div>
+                    <div className="focus-sparkles" aria-hidden="true"><SparkleIcon /><Star /><SparkleIcon /></div>
                     <div className="focus-layout">
-                      <button ref={closeFocus} className="focus-close" onClick={dismissFocus} aria-label="ปิดไพ่">✕</button>
+                      <button ref={closeFocus} className="focus-close" onClick={dismissFocus} aria-label="ปิดไพ่"><CloseIcon /></button>
                       <div className="focus-visual">
                         <p className="overline">CARD {chosen.length} / {selectedCategory.count}</p>
                         <button className={`focus-flip ${cardFace === "front" ? "face-up" : ""}`} onClick={() => setCardFace(cardFace === "front" ? "back" : "front")} aria-label={cardFace === "front" ? "พลิกดูหลังไพ่" : "พลิกดูหน้าไพ่"}>
-                          <span className="focus-flip-back"><span>✦</span><ArcanaSigil className="focus-back-sigil" /><span>ARCANA</span></span>
+                          <span className="focus-flip-back"><SparkleIcon /><ArcanaSigil className="focus-back-sigil" /><span>ARCANA</span></span>
                           <span className="focus-flip-front"><TarotArtwork card={deck[focusedCard]} /><small>ARCANA · {String(focusedCard + 1).padStart(2, "0")}</small><span>{deck[focusedCard].english}</span></span>
                         </button>
-                        <button className="focus-turn" onClick={() => setCardFace(cardFace === "front" ? "back" : "front")}>↻ พลิกดูหน้า / หลัง</button>
+                        <button className="focus-turn" onClick={() => setCardFace(cardFace === "front" ? "back" : "front")}><TurnIcon /> พลิกดูหน้า / หลัง</button>
                       </div>
                       <div className="focus-copy">
                         <p className="overline">YOUR CARD REVEALED</p>
                         <h2>{deck[focusedCard].name}</h2>
                         <p className="focus-english">{deck[focusedCard].english}</p>
                         <p>{deck[focusedCard].meaning}</p>
-                        <div className="focus-advice"><span>✧ ลองเก็บไปคิด</span><p>{deck[focusedCard].advice}</p></div>
-                        <button className="primary-button" onClick={finishFocus}>{chosen.length === selectedCategory.count ? "ไปดูคำทำนายของเรา" : "เก็บไพ่ใบนี้ แล้วเลือกต่อ"} <span>↗</span></button>
+                        <div className="focus-advice"><span><Star /> ลองเก็บไปคิด</span><p>{deck[focusedCard].advice}</p></div>
+                        <button className="primary-button" onClick={finishFocus}>{chosen.length === selectedCategory.count ? "ไปดูคำทำนายของเรา" : "เก็บไพ่ใบนี้ แล้วเลือกต่อ"} <ArrowIcon /></button>
                       </div>
                     </div>
                   </div>, document.body
@@ -524,14 +524,14 @@ export default function Home() {
                 <p className="overline">04 / YOUR READING</p>
                 <h1>ไพ่มีเรื่องเล่า<br /><em>ให้ฟัง</em></h1>
                 <p className="flow-intro">{selectedCategory.name}{birth.nickname.trim() ? `ของ${birth.nickname.trim()}` : ""} · {formatThaiDate(date)}</p>
-                <div className="profile-chips"><span>✦ วัน{profile.dayName}</span><span>✦ ราศี{profile.zodiac}</span><span>✦ เลขชีวิต {profile.lifePath}</span></div>
+                <div className="profile-chips"><span><SparkleIcon /> วัน{profile.dayName}</span><span><SparkleIcon /> ราศี{profile.zodiac}</span><span><SparkleIcon /> เลขชีวิต {profile.lifePath}</span></div>
                 {summary && <>
                   <section className="personal-reading" aria-label="สรุปคำทำนายเฉพาะตัว">
                     <div className="personal-card"><CompositeArtwork cards={selectedCards} /><span className="overline">ARCANA · YOUR STORY</span><span className="personal-card-name">{summary.title}</span><small>{summary.subtitle}</small></div>
-                    <div className="personal-copy"><p className="overline">A READING MADE FOR YOU</p><h2>{summary.title}</h2><p className="personal-source-cards">✦ {summary.subtitle}</p><p>{summary.opening}</p>
+                    <div className="personal-copy"><p className="overline">A READING MADE FOR YOU</p><h2>{summary.title}</h2><p className="personal-source-cards"><SparkleIcon /> {summary.subtitle}</p><p>{summary.opening}</p>
                       <div className="personal-steps" aria-label="ความหมายของไพ่แต่ละใบ">{summary.steps.map((item, index) => <div className="personal-step" key={`${item.name}-${index}`}><span>{String(index + 1).padStart(2, "0")} / {item.label}</span><h3>{item.name}</h3><p>{item.meaning}</p></div>)}</div>
-                      <div className="personal-connection"><span>✧ เมื่ออ่านไพ่รวมกัน</span><p>{summary.connection}</p></div>
-                      {summary.tailored && <p className="personal-tailored" aria-live="polite">{summary.tailored}</p>}<div className="personal-takeaway"><span>✦ สิ่งที่ลองทำได้</span><p>{summary.takeaway}</p></div></div>
+                      <div className="personal-connection"><span><Star /> เมื่ออ่านไพ่รวมกัน</span><p>{summary.connection}</p></div>
+                      {summary.tailored && <p className="personal-tailored" aria-live="polite">{summary.tailored}</p>}<div className="personal-takeaway"><span><SparkleIcon /> สิ่งที่ลองทำได้</span><p>{summary.takeaway}</p></div></div>
                   </section>
                   <form className="reading-followup" onSubmit={(event) => { event.preventDefault(); setReadingContext({ question: draftQuestion.trim(), lens: draftLens || undefined }); }}>
                     <div><p className="overline">MAKE IT ABOUT YOUR STORY</p><h2>อยากให้ไพ่ช่วยมอง<br /><em>เรื่องไหนเป็นพิเศษ?</em></h2><p>ถ้าคำอ่านยังกว้างไป เล่าเพิ่มได้ตามสบาย ข้อมูลตรงนี้อยู่ในหน้านี้เท่านั้น ไม่ได้ส่งไปที่ไหน และไม่จำเป็นต้องตอบก็ได้</p></div>
@@ -542,8 +542,8 @@ export default function Home() {
                       ["action", "อยากรู้ว่าจะเริ่มยังไง"],
                       ["comfort", "อยากพักใจก่อน"],
                     ] as const).map(([value, label]) => <label key={value}><input type="radio" name="reading-lens" value={value} checked={draftLens === value} onChange={() => setDraftLens(value)} /><span>{label}</span></label>)}</div></fieldset>
-                    <button type="submit" className="outline-button">ปรับคำอ่านให้ตรงกับเรื่องที่เล่า <span>↗</span></button>
-                    {readingContext.question || readingContext.lens ? <p className="followup-confirmation" role="status">✧ คำอ่านด้านบนปรับตามเรื่องที่เล่าแล้ว เลื่อนขึ้นไปอ่านได้เลย</p> : null}
+                    <button type="submit" className="outline-button">ปรับคำอ่านให้ตรงกับเรื่องที่เล่า <ArrowIcon /></button>
+                    {readingContext.question || readingContext.lens ? <p className="followup-confirmation" role="status"><Star /> คำอ่านด้านบนปรับตามเรื่องที่เล่าแล้ว เลื่อนขึ้นไปอ่านได้เลย</p> : null}
                   </form>
                 </>}
                 <div className="result-list">{selectedCards.map((card, index) => <article className="result-card" key={`${card.id}-${index}`}><div className="result-card-art"><TarotArtwork card={card} /><span className="result-card-roman">{String(index + 1).padStart(2, "0")} / {selectedCategory.count}</span><span className="result-card-en">{card.english}</span></div><div className="result-card-copy"><p className="overline">{selectedCategory.count === 1 ? "THE MESSAGE" : category === "future" ? ["อดีต", "ปัจจุบัน", "แนวโน้ม"][index] : category === "love" ? ["ปัจจุบัน", "สิ่งที่ควรใส่ใจ", "แนวโน้ม"][index] : ["โอกาส", "สิ่งที่ควรใส่ใจ"][index]}</p><h2>{card.name}</h2><p>{getReadingText(category, profile, card, index, birth.nickname)}</p></div></article>)}</div>
@@ -556,22 +556,22 @@ export default function Home() {
                     <div><span>03 / คำอธิบายและภาพ</span><p>ความหมายไพ่ คำแนะนำ และบทสรุปเป็นข้อความที่ Arcana เขียนไว้ล่วงหน้า โดยนำความหมายของไพ่ที่เลือกจริงมาเรียบเรียงร่วมกับข้อมูลข้างต้น ภาพประกอบไพ่ทั้ง 22 ใบวาดขึ้นสำหรับเว็บนี้ ไม่ได้ดึงข้อมูลจากผู้เชี่ยวชาญหรือสร้างคำตอบสดด้วย AI</p></div>
                   </div>
                   <div className="source-links">
-                    <span>อ่านที่มาของแนวคิด ↗</span>
-                    <a href="https://www.britannica.com/topic/tarot" target="_blank" rel="noopener noreferrer">Britannica · ประวัติไพ่ Tarot และ Major Arcana ↗</a>
-                    <a href="https://www.britannica.com/topic/zodiac" target="_blank" rel="noopener noreferrer">Britannica · ช่วงวันของราศีและธาตุ ↗</a>
-                    <a href="https://www.britannica.com/topic/numerology" target="_blank" rel="noopener noreferrer">Britannica · แนวคิด Numerology ↗</a>
+                    <span>อ่านที่มาของแนวคิด <ArrowIcon /></span>
+                    <a href="https://www.britannica.com/topic/tarot" target="_blank" rel="noopener noreferrer">Britannica · ประวัติไพ่ Tarot และ Major Arcana <ArrowIcon /></a>
+                    <a href="https://www.britannica.com/topic/zodiac" target="_blank" rel="noopener noreferrer">Britannica · ช่วงวันของราศีและธาตุ <ArrowIcon /></a>
+                    <a href="https://www.britannica.com/topic/numerology" target="_blank" rel="noopener noreferrer">Britannica · แนวคิด Numerology <ArrowIcon /></a>
                   </div>
                   <p className="source-caveat">ลิงก์เหล่านี้เป็นแหล่งอ่านเรื่องแนวคิด ไม่ใช่แหล่งที่เขียนคำทำนายรายใบของเว็บ ผลครั้งแรกเก็บในเบราว์เซอร์นี้เท่านั้น ถ้าล้างข้อมูลเว็บหรือเปลี่ยนเครื่อง ผลจะไม่ตามไปด้วย และไม่มีหลักฐานว่าไพ่ ราศี หรือเลขชีวิตทำนายอนาคตได้แน่นอน</p>
                 </section>
                 <div className="result-disclaimer"><Star /><p>คำทำนายนี้เอาไว้อ่านสนุก ๆ และเก็บเป็นแรงบันดาลใจ ทางเลือกในชีวิตยังอยู่ที่เราเสมอ ไม่ใช่คำแนะนำด้านสุขภาพ กฎหมาย หรือการเงิน</p></div>
-                <div className="result-actions"><button className="primary-button" onClick={() => setStep("categories")}>ดูหมวดอื่น <span>↗</span></button><button className="outline-button" onClick={() => window.print()}>พิมพ์ / บันทึก PDF <span>↗</span></button></div>
+                <div className="result-actions"><button className="primary-button" onClick={() => setStep("categories")}>ดูหมวดอื่น <ArrowIcon /></button><button className="outline-button" onClick={() => window.print()}>พิมพ์ / บันทึก PDF <ArrowIcon /></button></div>
               </div>
             )}
           </div>
         </main>
       )}
 
-      <footer className="site-footer"><div className="footer-top"><Brand /><p>ไพ่ใบที่ใช่ อาจกำลังรออยู่</p></div><div className="footer-bottom"><span>© ARCANA. MADE FOR THE CURIOUS.</span><span>เพื่อความบันเทิงเท่านั้น</span><Link href="/privacy">ความเป็นส่วนตัว ↗</Link></div></footer>
+      <footer className="site-footer"><div className="footer-top"><Brand /><p>ไพ่ใบที่ใช่ อาจกำลังรออยู่</p></div><div className="footer-bottom"><span>© ARCANA. MADE FOR THE CURIOUS.</span><span>เพื่อความบันเทิงเท่านั้น</span><Link href="/privacy">ความเป็นส่วนตัว <ArrowIcon /></Link></div></footer>
     </div>
   );
 }
