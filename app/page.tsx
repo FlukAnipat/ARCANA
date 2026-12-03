@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { TarotArtwork } from "./tarot-artwork";
+import { ArcanaSigil } from "./arcana-sigil";
 import { useHeroCards } from "@/lib/use-hero-cards";
 import {
   findLockedReading, readReadingHistory, readingStorageKey, saveFirstReading, type ReadingHistory,
@@ -35,7 +36,7 @@ function CompositeArtwork({ cards }: { cards: TarotCard[] }) {
 }
 
 function Brand() {
-  return <span className="brand"><span className="brand-icon" aria-hidden="true">✳</span> ARCANA</span>;
+  return <span className="brand"><ArcanaSigil className="brand-icon" /> ARCANA</span>;
 }
 
 function ArcaneCircle({ small = false }: { small?: boolean }) {
@@ -480,10 +481,10 @@ export default function Home() {
                         aria-label={`เลือกไพ่ใบที่ ${index + 1}`}>
                         <span className="pick-card-frame">
                           <span className="pick-corner">✦</span>
-                          <span className="pick-orbit"><span className="pick-card-center">✳</span></span>
+                          <span className="pick-orbit"><ArcanaSigil className="pick-card-center" /></span>
                           <span className="pick-corner">✦</span>
                         </span>
-                        <span className="pick-card-reveal" aria-hidden="true"><span>{deck[index]?.symbol}</span><small>{deck[index]?.english}</small></span>
+                        <span className="pick-card-reveal" aria-hidden="true"><span>{deck[index]?.id === "judgement" ? <ArcanaSigil className="reveal-sigil" /> : deck[index]?.symbol}</span><small>{deck[index]?.english}</small></span>
                       </button>
                     );
                   })}
@@ -498,7 +499,7 @@ export default function Home() {
                       <div className="focus-visual">
                         <p className="overline">CARD {chosen.length} / {selectedCategory.count}</p>
                         <button className={`focus-flip ${cardFace === "front" ? "face-up" : ""}`} onClick={() => setCardFace(cardFace === "front" ? "back" : "front")} aria-label={cardFace === "front" ? "พลิกดูหลังไพ่" : "พลิกดูหน้าไพ่"}>
-                          <span className="focus-flip-back"><span>✦</span><strong>✳</strong><span>ARCANA</span></span>
+                          <span className="focus-flip-back"><span>✦</span><ArcanaSigil className="focus-back-sigil" /><span>ARCANA</span></span>
                           <span className="focus-flip-front"><TarotArtwork card={deck[focusedCard]} /><small>ARCANA · {String(focusedCard + 1).padStart(2, "0")}</small><span>{deck[focusedCard].english}</span></span>
                         </button>
                         <button className="focus-turn" onClick={() => setCardFace(cardFace === "front" ? "back" : "front")}>↻ พลิกดูหน้า / หลัง</button>

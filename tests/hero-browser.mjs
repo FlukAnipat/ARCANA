@@ -24,6 +24,7 @@ page.on("response", (response) => {
 
 try {
   await page.goto(url, { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator(".site-header .brand-icon").evaluate((icon) => icon.tagName.toLowerCase()), "svg");
   const center = page.locator('.hero-card[data-position="center"]');
   const first = await center.getAttribute("aria-label");
   console.log("Initial card:", first);
@@ -75,6 +76,8 @@ try {
   await page.locator(".pick-grid.spread").waitFor({ timeout: 6000 });
   await page.waitForTimeout(1100);
   assert.equal(await page.locator(".pick-card").count(), 12);
+  assert.equal(await page.locator(".pick-card-center").count(), 12);
+  assert.equal(await page.locator(".pick-card-center").first().evaluate((icon) => icon.tagName.toLowerCase()), "svg");
   const cardBounds = await page.locator(".pick-card").evaluateAll((cards) =>
     cards.map((card) => {
       const bounds = card.getBoundingClientRect();
@@ -105,6 +108,7 @@ try {
     await page.locator(".pick-card").nth(index).click();
     const focus = page.getByRole("dialog", { name: /ไพ่/ });
     await focus.waitFor();
+    assert.equal(await focus.locator(".focus-back-sigil").evaluate((icon) => icon.tagName.toLowerCase()), "svg");
     assert.equal(await focus.locator(".primary-button").isVisible(), true);
     await page.getByRole("button", { name: "พลิกดูหลังไพ่" }).waitFor();
     if (order === 0) {
