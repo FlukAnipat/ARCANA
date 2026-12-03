@@ -144,6 +144,21 @@ try {
   assert.equal(await page.locator(".result-card").count(), categoryCardCount);
   assert.match(await page.locator(".result-card-copy").first().textContent(), /มิน/);
   assert.doesNotMatch((await page.locator(".reading-main").textContent()).replaceAll("เท่านั้น", ""), /ท่าน/);
+  const savedReading = await page.evaluate(() => localStorage.getItem("arcana.first-readings.v1"));
+  assert.match(await page.locator(".reading-play #play-question").textContent(), /./);
+  await page.locator(".play-option").first().click();
+  assert.equal(await page.locator(".play-option").first().getAttribute("aria-pressed"), "true");
+  assert.match(await page.locator(".play-reply").textContent(), /./);
+  await page.getByRole("button", { name: /คำถามถัดไป/ }).click();
+  assert.match(await page.locator(".play-progress").textContent(), /02 \/ 09/);
+  for (let question = 1; question < 8; question++) {
+    await page.getByRole("button", { name: "ข้ามข้อนี้" }).click();
+  }
+  await page.getByRole("button", { name: "ดูคำตอบที่เลือก" }).click();
+  assert.equal(await page.locator(".play-finish li").count(), 1);
+  assert.equal(await page.evaluate(() => localStorage.getItem("arcana.first-readings.v1")), savedReading, "Playing must not change the locked cards");
+  await page.getByRole("button", { name: /เล่นคำถามอีกครั้ง/ }).click();
+  assert.equal(await page.locator(".play-progress").textContent().then((text) => /01 \/ 09/.test(text)), true);
   if (mobile) {
     await page.waitForTimeout(750);
     assert.equal(await page.locator(".reading-container").evaluate((element) => Math.round(element.getBoundingClientRect().left)), 0, "Reading must remain centered after selecting a bottom-row card");
@@ -162,6 +177,7 @@ try {
   await page.locator(".header-action").click();
   await page.locator(".flow-category").nth(categoryIndex).click();
   await page.locator(".result-card").first().waitFor();
+  assert.equal(await page.locator(".play-option[aria-pressed=true]").count(), 0, "Optional answers should not persist across reloads");
   assert.equal(await page.locator(".pick-grid").count(), 0, "The first reading must open directly, without choosing again");
   assert.equal(await page.locator(".personal-card-name").textContent(), originalTitle);
   assert.deepEqual(await page.locator(".result-card-copy h2").allTextContents(), originalCards);

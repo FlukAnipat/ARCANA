@@ -267,6 +267,36 @@ a{color:inherit;text-decoration:none}
 .reading-lenses input:focus-visible+span{outline:2px solid var(--gold-light);outline-offset:3px}
 .reading-followup .outline-button{align-self:flex-start;margin-top:10px}
 .reading-followup .followup-confirmation{color:#e2bf8a;font-size:12px;margin:0}
+.reading-play{margin:52px 0 0;padding:36px;background:radial-gradient(ellipse at 95% 5%,#79513238,transparent 58%),linear-gradient(130deg,#251b17,#18151a);border:1px solid #cda56c35;border-radius:16px;box-shadow:0 18px 45px #0005}
+.play-heading h2{font:300 clamp(30px,4vw,43px) "Pridi",serif;line-height:1.3;margin:12px 0}
+.play-heading h2 em{font-style:normal;color:var(--gold-light)}
+.play-heading>p:last-child{max-width:680px;color:#cbbbab;font-size:13px;line-height:1.9;margin:0 0 25px}
+.play-layout{max-width:750px}
+.play-progress{display:flex;align-items:center;gap:15px;color:#dfbd89;font:12px Cinzel,"IBM Plex Sans Thai",serif}
+.play-progress-track{width:125px;height:4px;border-radius:10px;background:#73533480;overflow:hidden}
+.play-progress-track span{display:block;height:100%;background:#e5bc79;border-radius:10px;transition:width .25s}
+.play-progress small{color:#af9c86;font:11px "IBM Plex Sans Thai",sans-serif}
+.play-layout h3,.play-finish h3{font:400 clamp(23px,3vw,32px) "Pridi",serif;line-height:1.4;margin:20px 0}
+.play-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.play-option{min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:15px 13px;border-radius:9px;border:1px solid #ae875653;background:#392b2591;color:#eedfca;font-size:13px;line-height:1.6;transition:border-color .2s,background .2s,transform .2s}
+.play-option:hover{background:#6246349c;transform:translateY(-2px)}
+.play-option.is-selected{border-color:#e8bd7c;background:#7b552e9c;box-shadow:inset 0 0 0 1px #e8bd7c66}
+.play-option .ui-icon{margin-left:auto;color:#dab782}
+.play-swatch{width:19px;height:19px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #f3d6a246}
+.play-reply{display:flex;align-items:flex-start;gap:11px;min-height:95px;margin:15px 0 10px;padding:17px 19px;background:#d5a56612;border-radius:9px;color:#ebd8ba}
+.play-reply .ui-icon{margin-top:4px;color:#e7bb7c}
+.play-reply p{margin:0;font-size:13px;line-height:1.9}
+.play-navigation{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.play-navigation .outline-button,.play-finish .outline-button{gap:16px}
+.play-back{border:0;background:none;color:#cbb9a0;padding:12px;font-size:12px}
+.play-back:hover{color:#fff1dc}
+.play-finish{max-width:750px}
+.play-finish-star{font-size:37px;color:var(--gold-light)}
+.play-finish h3{margin:7px 0}
+.play-finish>p{color:#cbbbab;font-size:13px;line-height:1.9}
+.play-finish ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:23px 0;padding:0}
+.play-finish li{display:flex;flex-direction:column;gap:6px;padding:13px 16px;border:1px solid #bd976043;border-radius:9px;background:#d5a56610;font-size:12px;color:#b9a998}
+.play-finish li strong{color:#f2d9ae;font-weight:500;font-size:14px}
 .profile-chips{display:flex;gap:9px;flex-wrap:wrap;margin:27px 0 35px}
 .profile-chips span{background:#b88a4b26;border-radius:100px;color:var(--gold-light);padding:7px 13px;font-size:12px}
 .result-list{display:flex;flex-direction:column;gap:13px}
@@ -296,6 +326,8 @@ a{color:inherit;text-decoration:none}
 .result-disclaimer .star-mark{font-size:24px;color:var(--gold)}
 .result-disclaimer p{margin:0}
 .result-actions{display:flex;gap:12px;margin-top:25px}
+@media(max-width:720px){.reading-play{padding:24px 19px;margin-top:37px}.play-options{grid-template-columns:1fr}.play-option{min-height:49px}.play-progress{flex-wrap:wrap;gap:8px}.play-progress small{width:100%}.play-reply{min-height:95px}.play-finish ul{grid-template-columns:1fr}}
+@media(max-width:400px){.play-navigation{flex-wrap:wrap}.play-navigation .outline-button{width:100%;justify-content:space-between}}
 @keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes card-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes deck-shuffle{0%{transform:translate3d(-14px,0,0) rotate(-7deg) scale(.96)}50%{transform:translate3d(var(--shuffle-x),-18px,0) rotate(var(--shuffle-angle)) scale(1.03)}100%{transform:translate3d(14px,9px,0) rotate(8deg) scale(.96)}}

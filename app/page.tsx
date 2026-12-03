@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { TarotArtwork } from "./tarot-artwork";
+import { ReadingPlay } from "./reading-play";
 import { ArcanaSigil, ArrowIcon, BackIcon, CloseIcon, DownIcon, SparkleIcon, TurnIcon } from "./arcana-sigil";
 import { useHeroCards } from "@/lib/use-hero-cards";
 import {
@@ -547,6 +548,7 @@ export default function Home() {
                   </form>
                 </>}
                 <div className="result-list">{selectedCards.map((card, index) => <article className="result-card" key={`${card.id}-${index}`}><div className="result-card-art"><TarotArtwork card={card} /><span className="result-card-roman">{String(index + 1).padStart(2, "0")} / {selectedCategory.count}</span><span className="result-card-en">{card.english}</span></div><div className="result-card-copy"><p className="overline">{selectedCategory.count === 1 ? "THE MESSAGE" : category === "future" ? ["อดีต", "ปัจจุบัน", "แนวโน้ม"][index] : category === "love" ? ["ปัจจุบัน", "สิ่งที่ควรใส่ใจ", "แนวโน้ม"][index] : ["โอกาส", "สิ่งที่ควรใส่ใจ"][index]}</p><h2>{card.name}</h2><p>{getReadingText(category, profile, card, index, birth.nickname)}</p></div></article>)}</div>
+                <ReadingPlay key={`${profile.birthISO}|${birth.nickname.trim()}|${category}`} category={category} categoryName={selectedCategory.name} />
                 <section className="reading-sources" aria-label="ที่มาของคำทำนาย">
                   <p className="overline">HOW THIS READING WAS MADE</p>
                   <h2>คำทำนายนี้<br /><em>มาจากอะไรบ้าง?</em></h2>
